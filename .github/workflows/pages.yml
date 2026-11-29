@@ -10,6 +10,10 @@ permissions:
   pages: write
   id-token: write
 
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
   validate-and-deploy:
     runs-on: ubuntu-latest
@@ -27,5 +31,6 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
+      - run: sleep 5
       - id: deployment
         uses: actions/deploy-pages@v4
